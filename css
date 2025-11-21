@@ -1,0 +1,239 @@
+/* ---------- RESET BÁSICO ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #222;
+  background: #f7f8fb;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+/* ---------- CONTENEDOR PRINCIPAL ---------- */
+.container {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+/* ---------- CABECERA Y NAVEGACIÓN ---------- */
+header.site-header {
+  background: linear-gradient(90deg, #0f2747 0%, #144a7a 100%);
+  color: #fff;
+  padding: 1rem 0;
+  box-shadow: 0 2px 8px rgba(4, 18, 40, 0.15);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.nav {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.nav a {
+  color: rgba(255,255,255,0.95);
+  text-decoration: none;
+  padding: 0.45rem 0.65rem;
+  border-radius: 6px;
+  transition: background .18s ease, transform .12s ease;
+}
+
+.nav a:hover {
+  background: rgba(255,255,255,0.06);
+  transform: translateY(-1px);
+}
+
+/* ---------- HERO / BANNER ---------- */
+.hero {
+  background: linear-gradient(180deg, rgba(6,24,45,0.06), transparent 60%);
+  padding: 2rem 0;
+  margin-bottom: 1.25rem;
+  border-radius: 8px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+  color: #0b2b4a;
+  margin-bottom: 0.5rem;
+}
+
+.hero p {
+  color: #2b3b4a;
+  opacity: 0.9;
+}
+
+/* ---------- TARJETAS / GRID DE CONTENIDO ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1rem;
+  box-shadow: 0 6px 18px rgba(12, 34, 62, 0.06);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(12, 34, 62, 0.10);
+}
+
+.card h3 {
+  margin-bottom: 0.45rem;
+  font-size: 1.05rem;
+  color: #0b2b4a;
+}
+
+.card p {
+  color: #435569;
+  font-size: 0.95rem;
+}
+
+/* ---------- IMAGEN (ej. preview) ---------- */
+.img-preview {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  background: linear-gradient(180deg,#e6eef8,#f6f9fc);
+}
+
+/* ---------- BOTONES ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg,#1f78d1,#1a9be0);
+  color: white;
+  box-shadow: 0 6px 18px rgba(26, 139, 224, 0.18);
+}
+
+.btn-primary:hover { transform: translateY(-2px); }
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(15, 42, 71, 0.08);
+  color: #0f2747;
+}
+
+/* ---------- FORMULARIO ---------- */
+form {
+  display: grid;
+  gap: .5rem;
+}
+
+.input,
+textarea {
+  width: 100%;
+  padding: .6rem .75rem;
+  border-radius: 8px;
+  border: 1px solid #e1e6ef;
+  background: #fff;
+  font-size: .95rem;
+  outline: none;
+  transition: box-shadow .12s ease, border-color .12s ease;
+}
+
+.input:focus,
+textarea:focus {
+  border-color: #1f78d1;
+  box-shadow: 0 6px 18px rgba(31,120,209,0.08);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* ---------- PIE DE PÁGINA ---------- */
+footer.site-footer {
+  margin-top: 2rem;
+  padding: 1.5rem 0;
+  color: #253342;
+  font-size: .95rem;
+  text-aliitle {
+    font-gn: center;
+}
+
+/* ---------- UTILS ---------- */
+.row {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.center {
+  display: grid;
+  place-items: center;
+}
+
+.kicker {
+  display: inline-block;
+  padding: .25rem .5rem;
+  background: rgba(31,120,209,0.08);
+  color: #0f4f83;
+  border-radius: 999px;
+  font-size: .85rem;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 880px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .75rem;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-t
